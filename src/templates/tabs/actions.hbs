@@ -1,0 +1,8 @@
+<section class="tab actions {{ tab.cssClass }}" data-tab="{{ tab.id }}" data-group="{{ tab.group }}">
+    {{#if cb5es.actionSections.length}}
+    {{> "systems/dnd5e/templates/inventory/inventory.hbs" sections=cb5es.actionSections listControls=false
+        showCurrency=false encumbrance=false }}
+    {{else}}
+    <p class="cb5es-empty">{{ localize "CB5ES.Actions.Empty" }}</p>
+    {{/if}}
+</section>

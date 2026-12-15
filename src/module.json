@@ -1,7 +1,7 @@
 {
   "id": "compact-beyond-5e-sheet",
   "title": "Compact DnDBeyond 5e Character Sheet",
-  "description": "A compact 5e character sheet with similar layout and functionality to dndbeyond's.",
+  "description": "A compact 5e character sheet with a layout similar to D&D Beyond's. Community update for Foundry VTT v14 and dnd5e 6.x.",
   "authors": [
     {
       "name": "Cameron East",
@@ -18,19 +18,21 @@
   "license": "https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/blob/master/LICENSE",
   "bugs": "https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/issues",
   "changelog": "https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/releases",
-  "download": "https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/releases/download/v2.4.1/module.zip",
-  "manifest": "https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/releases/latest/download/module.json",
   "readme": "https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/blob/master/README.md",
   "url": "https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/",
-  "version": "3.2.0-beta1",
+  "version": "4.0.0",
   "compatibility": {
-    "minimum": "11",
-    "verified": "12.324",
-    "maximum": "12"
+    "minimum": "14.360",
+    "verified": "14.371",
+    "maximum": "14"
   },
   "scripts": [],
-  "esmodules": ["module/foundryvtt-compactBeyond5eSheet.js"],
-  "styles": ["styles/foundryvtt-compactBeyond5eSheet.css"],
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/compact-beyond.css"
+  ],
   "packs": [],
   "languages": [
     {
@@ -45,21 +47,12 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "minimum": "3.2.0",
-          "verified": "3.2.0"
+          "minimum": "6.0.0",
+          "verified": "6.0.6"
         }
       }
     ],
-    "requires": [
-      {
-        "id": "character-actions-list-5e",
-        "type": "module",
-        "compatibility": {
-          "minimum": "7.1.0",
-          "verified": "7.1.1"
-        }
-      }
-    ],
+    "requires": [],
     "conflicts": []
   },
   "media": [
@@ -100,6 +93,5 @@
     }
   ],
   "socket": false,
-  "library": false,
-  "manifestPlusVersion": "1.2.0"
+  "library": false
 }

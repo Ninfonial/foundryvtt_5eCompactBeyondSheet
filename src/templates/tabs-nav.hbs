@@ -1,0 +1,9 @@
+<nav class="tabs cb5es-tabs" data-group="primary" aria-roledescription="{{ localize 'SHEETS.FormNavLabel' }}">
+    {{~#each tabs}}
+    <a class="item control {{ cssClass }}" data-action="tab" data-group="primary"
+       data-tab="{{ id }}" aria-label="{{ localize label }}">
+        {{#if icon}}<i class="{{ icon }}" inert></i>{{/if}}
+        <span>{{ localize label }}</span>
+    </a>
+    {{/each~}}
+</nav>
