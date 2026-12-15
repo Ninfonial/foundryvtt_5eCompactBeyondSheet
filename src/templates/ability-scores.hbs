@@ -1,0 +1,75 @@
+<section class="cb5es-ability-row">
+
+    {{#each cb5es.abilities}}
+    <div class="cb5es-ability {{ saveClass }}" data-ability="{{ key }}">
+        <a class="cb5es-ability-label roboto-condensed-upper {{ @root.rollableClass }} ability-check"
+           data-action="roll" data-type="ability" data-tooltip="{{ label }}">{{ label }}</a>
+        <div class="cb5es-ability-mod">{{ dnd5e-formatModifier mod }}</div>
+        <div class="cb5es-ability-score">
+            {{#if @root.editable}}
+            <input type="text" name="system.abilities.{{ key }}.value" value="{{ source.value }}" placeholder="10"
+                   data-dtype="Number" class="uninput">
+            {{else}}
+            {{ value }}
+            {{/if}}
+        </div>
+        <div class="cb5es-ability-save">
+            <proficiency-cycle type="ability" name="system.abilities.{{ key }}.proficient" data-tooltip
+                               aria-label="{{ hover }}"
+                               value="{{#if @root.editable}}{{ source.proficient }}{{else}}{{ proficient }}{{/if}}"
+                               {{ disabled (not @root.editable) }}></proficiency-cycle>
+            <a class="saving-throw {{ @root.rollableClass }}" data-action="roll" data-type="ability"
+               data-tooltip="{{ localize 'DND5E.SavePromptTitle' ability=label }}">
+                {{ localize "DND5E.SavingThrowShort" }} {{ dnd5e-formatModifier save.value }}
+            </a>
+        </div>
+        {{#if @root.editable}}
+        <button type="button" class="config-button unbutton" data-action="showConfiguration" data-config="ability"
+                data-tooltip="{{ localize 'DND5E.AbilityConfigure' ability=label }}"
+                aria-label="{{ localize 'DND5E.AbilityConfigure' ability=label }}">
+            <i class="fas fa-cog" inert></i>
+        </button>
+        {{/if}}
+    </div>
+    {{/each}}
+
+    <div class="cb5es-attribute-group">
+        {{!-- Proficiency --}}
+        <div class="cb5es-attribute">
+            <div class="cb5es-attribute-label roboto-condensed-upper">{{ localize "DND5E.Proficiency" }}</div>
+            <div class="cb5es-attribute-value">{{ dnd5e-numberFormat system.attributes.prof signDisplay="always" }}</div>
+        </div>
+
+        {{!-- Initiative --}}
+        <div class="cb5es-attribute">
+            <a class="cb5es-attribute-label roboto-condensed-upper {{ rollableClass }}" data-action="roll"
+               data-type="initiative">{{ localize "DND5E.Initiative" }}</a>
+            <div class="cb5es-attribute-value">
+                {{ dnd5e-numberFormat system.attributes.init.total signDisplay="always" }}
+            </div>
+            {{#if editable}}
+            <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                    data-config="initiative" data-tooltip="DND5E.InitiativeConfig"
+                    aria-label="{{ localize 'DND5E.InitiativeConfig' }}">
+                <i class="fas fa-cog" inert></i>
+            </button>
+            {{/if}}
+        </div>
+
+        {{!-- Speed --}}
+        <div class="cb5es-attribute" data-attribution="attributes.movement">
+            <div class="cb5es-attribute-label roboto-condensed-upper">{{ cb5es.speed.label }}</div>
+            <div class="cb5es-attribute-value">
+                {{ cb5es.speed.value }}<span class="units">{{ cb5es.speed.units }}</span>
+            </div>
+            {{#if editable}}
+            <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                    data-config="movement" data-tooltip="DND5E.MOVEMENT.Action.Configure"
+                    aria-label="{{ localize 'DND5E.MOVEMENT.Action.Configure' }}">
+                <i class="fas fa-cog" inert></i>
+            </button>
+            {{/if}}
+        </div>
+    </div>
+
+</section>

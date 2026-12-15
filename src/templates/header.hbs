@@ -1,0 +1,198 @@
+<header class="sheet-header cb5es-header">
+
+    {{!-- Portrait --}}
+    <div class="cb5es-portrait">
+        {{#with portrait}}
+        {{#if isVideo}}
+        <video src="{{ src }}" autoplay muted disablepictureinpicture loop playsinline
+               {{#if @root.editable}}data-action="{{ action }}"{{else}}data-action="showArtwork"{{/if}}
+               {{#if (and @root.editable path)}}data-edit="{{ path }}" data-type="{{ type }}"{{/if}}></video>
+        {{else}}
+        <img src="{{ src }}" alt="{{ @root.actor.name }}"
+             {{#if @root.editable}}data-action="{{ action }}"{{else}}data-action="showArtwork"{{/if}}
+             {{#if (and @root.editable path)}}data-edit="{{ path }}" data-type="{{ type }}"{{/if}}>
+        {{/if}}
+        {{/with}}
+        {{#if editable}}
+        <label class="cb5es-token-toggle roboto-upper" data-tooltip="DND5E.Portrait">
+            <input type="checkbox" name="flags.dnd5e.showTokenPortrait" {{ checked portrait.token }}>
+            {{#if portrait.token}}{{ localize "DOCUMENT.Token" }}{{else}}{{ localize "DND5E.Portrait" }}{{/if}}
+        </label>
+        {{/if}}
+    </div>
+
+    {{!-- Name, summary, XP and rests --}}
+    <div class="cb5es-identity">
+        {{#if editable}}
+        <input type="text" name="name" class="document-name uninput" value="{{ actor._source.name }}"
+               placeholder="{{ localize 'Name' }}">
+        {{else}}
+        <h1 class="document-name">{{ actor.name }}</h1>
+        {{/if}}
+
+        <ul class="cb5es-summary unlist">
+            {{#if cb5es.species}}<li>{{ cb5es.species }}</li>{{/if}}
+            {{#if labels.class}}<li class="class">{{ labels.class }}</li>{{/if}}
+            {{#if cb5es.background}}<li>{{ cb5es.background }}</li>{{/if}}
+        </ul>
+
+        <div class="cb5es-level-row">
+            <span class="cb5es-level roboto-upper">
+                {{ localize "DND5E.Level" }} {{ system.details.level }}
+            </span>
+
+            {{#if showExperience}}
+            {{#with system.details.xp}}
+            <div class="cb5es-xp">
+                <div class="xp-bar" role="meter" aria-label="{{ localize 'DND5E.ExperiencePoints.Progress' }}"
+                     aria-valuemin="{{ min }}" aria-valuenow="{{ value }}" aria-valuemax="{{ max }}"
+                     style="--bar-percentage: {{ pct }}%;"></div>
+                <div class="xp-label">
+                    <input type="text" name="system.details.xp.value" class="value uninput always-interactive"
+                           data-dtype="Number" inputmode="numeric" value="{{ value }}"
+                           {{#unless @root.owner}}disabled{{/unless}}>
+                    {{#unless @root.epicBoonsEarned}}
+                    <span class="separator">&sol;</span>
+                    <span class="max">{{ dnd5e-numberFormat max }}</span>
+                    <span class="roboto-upper">{{ localize "DND5E.ExperiencePoints.Abbreviation" }}</span>
+                    {{/unless}}
+                </div>
+            </div>
+            {{/with}}
+            {{/if}}
+            {{#if epicBoonsEarned}}
+            <span class="cb5es-boons">{{ epicBoonsEarned }}</span>
+            {{/if}}
+        </div>
+
+        <div class="cb5es-header-buttons">
+            {{#if showRests}}
+            {{#each CONFIG.restTypes}}
+            <button type="button" class="cb5es-button {{ @key }}-rest" data-action="rest" data-type="{{ @key }}">
+                <i class="{{ icon }}" inert></i> {{ localize label }}
+            </button>
+            {{/each}}
+            {{/if}}
+
+            <button type="button" class="cb5es-button cb5es-inspiration {{#if system.attributes.inspiration}}active{{/if}}"
+                    data-action="toggleInspiration" aria-pressed="{{ system.attributes.inspiration }}">
+                <i class="fa-{{#if system.attributes.inspiration}}solid{{else}}regular{{/if}} fa-sun" inert></i>
+                {{ localize "DND5E.Inspiration" }}
+            </button>
+        </div>
+    </div>
+
+    {{!-- Armor class & hit points --}}
+    <div class="cb5es-vitals">
+
+        {{!-- Armor Class --}}
+        <div class="cb5es-ac" aria-label="{{ localize 'DND5E.ArmorClass' }}">
+            <div class="cb5es-ac-value" data-attribution="attributes.ac"
+                 data-attribution-caption="DND5E.ArmorClass" data-tooltip-direction="DOWN">
+                {{{ ifThen system.attributes.ac.value system.attributes.ac.value "&mdash;" }}}
+            </div>
+            <div class="cb5es-ac-label roboto-condensed-upper">{{ localize "CB5ES.ArmorClassShort" }}</div>
+            {{#if editable}}
+            <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                    data-config="armorClass" data-tooltip="DND5E.ARMORCLASS.Action.Configure"
+                    aria-label="{{ localize 'DND5E.ARMORCLASS.Action.Configure' }}">
+                <i class="fas fa-cog" inert></i>
+            </button>
+            {{/if}}
+        </div>
+
+        {{!-- Hit Points or Death Saves --}}
+        <div class="cb5es-hp-box {{#if cb5es.dying}}dying{{/if}}">
+            <div class="cb5es-box-title roboto-condensed-upper">
+                {{#if cb5es.dying}}
+                <a class="{{ rollableClass }}" data-action="roll" data-type="deathSave">{{ localize "DND5E.DeathSave" }}</a>
+                {{else}}
+                <span>{{ localize "DND5E.HitPoints" }}</span>
+                {{/if}}
+                {{#if editable}}
+                <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                        data-config="hitPoints" data-tooltip="DND5E.HitPointsConfig"
+                        aria-label="{{ localize 'DND5E.HitPointsConfig' }}">
+                    <i class="fas fa-cog" inert></i>
+                </button>
+                {{/if}}
+            </div>
+
+            {{#with system.attributes.hp}}
+            <div class="cb5es-hp">
+                <div class="cb5es-hp-cell">
+                    <span class="label roboto-condensed-upper">{{ localize "DND5E.Current" }}</span>
+                    <input type="text" name="system.attributes.hp.value" class="always-interactive"
+                           data-dtype="Number" inputmode="numeric" placeholder="0" value="{{ value }}"
+                           data-max="{{ ifThen effectiveMax effectiveMax max }}" {{#unless @root.owner}}disabled{{/unless}}>
+                </div>
+                <span class="separator">&sol;</span>
+                <div class="cb5es-hp-cell">
+                    <span class="label roboto-condensed-upper">{{ localize "DND5E.Max" }}</span>
+                    <span class="max {{#if (gt tempmax 0)}}temp-positive{{else if (lt tempmax 0)}}temp-negative{{/if}}">
+                        {{ effectiveMax }}
+                    </span>
+                </div>
+                <div class="cb5es-hp-cell temp">
+                    <span class="label roboto-condensed-upper">{{ localize "DND5E.Temp" }}</span>
+                    <input type="text" name="system.attributes.hp.temp" class="always-interactive"
+                           data-dtype="Number" inputmode="numeric" placeholder="&mdash;"
+                           value="{{#if temp}}{{ temp }}{{/if}}" {{#unless @root.owner}}disabled{{/unless}}>
+                </div>
+            </div>
+            <div class="cb5es-hp-bar" style="--bar-percentage: {{ pct }}%"></div>
+            {{/with}}
+
+            {{!-- Death saves (always shown while at 0 HP) --}}
+            {{#if cb5es.dying}}
+            <div class="cb5es-death-saves">
+                <span class="roboto-condensed-upper">{{ localize "DND5E.DeathSaveSuccesses" }}</span>
+                <div class="pips" data-prop="system.attributes.death.success">
+                    {{#each death.success}}{{> ".cb5es-pip" }}{{/each}}
+                </div>
+                <span class="roboto-condensed-upper">{{ localize "DND5E.DeathSaveFailures" }}</span>
+                <div class="pips" data-prop="system.attributes.death.failure">
+                    {{#each death.failure}}{{> ".cb5es-pip" }}{{/each}}
+                </div>
+                {{#if editable}}
+                <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                        data-config="death" data-tooltip="DND5E.DeathSaveConfigure"
+                        aria-label="{{ localize 'DND5E.DeathSaveConfigure' }}">
+                    <i class="fas fa-cog" inert></i>
+                </button>
+                {{/if}}
+            </div>
+            {{/if}}
+
+            {{!-- Hit dice & exhaustion --}}
+            <div class="cb5es-hp-footer">
+                {{#with system.attributes.hd}}
+                <span class="cb5es-hit-dice">
+                    {{ localize "DND5E.HitDice" }}: {{ value }}&sol;{{ max }}
+                    {{#if @root.editable}}
+                    <button type="button" class="config-button unbutton" data-action="showConfiguration"
+                            data-config="hitDice" data-tooltip="DND5E.HitDiceConfig"
+                            aria-label="{{ localize 'DND5E.HitDiceConfig' }}">
+                        <i class="fas fa-cog" inert></i>
+                    </button>
+                    {{/if}}
+                </span>
+                {{/with}}
+                {{#if exhaustion}}
+                <span class="cb5es-exhaustion" data-tooltip="DND5E.Exhaustion">
+                    <i class="fas fa-face-tired" inert></i>
+                    <span class="pips" data-prop="system.attributes.exhaustion">
+                        {{#each exhaustion.left}}{{> ".cb5es-pip" }}{{/each}}
+                        {{#each exhaustion.right}}{{> ".cb5es-pip" }}{{/each}}
+                    </span>
+                </span>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</header>
+
+{{#*inline ".cb5es-pip"}}
+<button type="button" class="{{ classes }}" data-action="togglePip" data-n="{{ n }}" data-tooltip="{{ tooltip }}"
+        aria-label="{{ label }}" aria-pressed="{{ filled }}"></button>
+{{/inline}}

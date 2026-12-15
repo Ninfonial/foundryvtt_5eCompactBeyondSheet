@@ -13,6 +13,27 @@
 
 Shamelessly taking ideas (and some code) from both the [DnDBeyond character sheet](https://github.com/jopeek/fvtt-dndbeyond-character-sheet) and the [Tidy 5e character sheet](https://github.com/sdenec/tidy5e-sheet). This is an information-dense character sheet for Foundry users who like the feel of D&DBeyond's character sheet, but want it to fit better within the Foundry UI.
 
+## Foundry v14 / dnd5e 6.x community update (v4.0.0)
+
+The original module stopped being updated at Foundry v12 / dnd5e 3.2. Version 4.0.0 is a rewrite of the sheet for
+**Foundry VTT v14 (tested target: build 371)** and **dnd5e 6.0.x (tested target: 6.0.6)**. It no longer works on older versions.
+
+What changed:
+
+- The sheet is now built on dnd5e's own ApplicationV2 character sheet. The header, ability row and skills sidebar keep the
+  compact D&D Beyond-style layout; the Spells, Inventory, Features, Effects, Biography, Bastion and Special Traits tabs use
+  dnd5e's own tab contents, so searching, filtering, activities, containers and drag & drop all behave like the default sheet.
+- The **Actions** tab is now built in. The *Character Actions List dnd5e* module is no longer required (it is also
+  abandoned). Items are grouped into Actions, Bonus Actions, Reactions and Other, based on their activities' activation type.
+  Weapons and other gear appear when equipped; consumables, features and spells always appear. A client setting chooses
+  whether spells are listed (none, cantrips only, or cantrips and prepared spells).
+- Settings that duplicated features now built into dnd5e were removed: lockable sheets (use the sheet's Play/Edit toggle),
+  spell slot bubbles (the Spells tab shows slot pips), full currency names, the custom dark mode (the sheet follows
+  Foundry's light/dark theme), and the expanded limited view (limited viewers get dnd5e's limited sheet).
+- No build step: the `src/` folder is the module. Zip its contents (so `module.json` is at the top of the zip) to install.
+
+Existing characters that used this sheet keep it, because the module id and sheet class name are unchanged.
+
 ## Installation
 
 Search the Foundry module repository for 'Compact DnDBeyond 5e Character Sheet' or copy the module.json link from below.
@@ -25,7 +46,7 @@ https://github.com/eastcw/foundryvtt-compactBeyond5eSheet/releases/latest/downlo
 
 ### Dependencies
 
-This module depends on `Character Actions List dnd5e`, which you can obtain on the listing or [here](https://github.com/eastcw/foundryvtt-dnd5eCharacterActions).
+None as of v4.0.0 (the Actions tab is built in).
 
 ## Gallery
 
